@@ -1,0 +1,49 @@
+version: 1
+disable_existing_loggers: false
+
+formatters:
+  standard:
+    format: '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+  detailed:
+    format: '%(asctime)s - %(name)s - %(levelname)s - %(funcName)s:%(lineno)d - %(message)s'
+
+handlers:
+  console:
+    class: logging.StreamHandler
+    level: INFO
+    formatter: standard
+    stream: ext://sys.stdout
+
+  file:
+    class: logging.FileHandler
+    level: DEBUG
+    formatter: detailed
+    filename: logs/financial_pipeline.log
+    encoding: utf-8
+
+  error_file:
+    class: logging.FileHandler
+    level: ERROR
+    formatter: detailed
+    filename: logs/errors.log
+    encoding: utf-8
+
+root:
+  level: DEBUG
+  handlers: [console, file, error_file]
+
+loggers:
+  financial_pipeline:
+    level: DEBUG
+    handlers: [console, file, error_file]
+    propagate: no
+
+  airflow:
+    level: INFO
+    handlers: [console, file]
+    propagate: no
+
+  dbt:
+    level: INFO
+    handlers: [console, file]
+    propagate: no
